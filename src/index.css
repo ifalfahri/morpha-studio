@@ -1,0 +1,79 @@
+@source "../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}";
+@import "tailwindcss";
+@import "@cloudflare/kumo/styles/tailwind";
+
+@layer base {
+  :root,
+  [data-mode="light"] {
+    color-scheme: light;
+  }
+
+  [data-mode="dark"] {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+/* Compact studio variant of Kumo Slider: keeps Kumo's recessed track, indicator & thumb
+   while letting our header row be the single crisp value readout without overlapping pills */
+.kumo-compact-slider {
+  gap: 0 !important;
+}
+.kumo-compact-slider > div[aria-hidden="true"] {
+  display: none !important;
+}
+.kumo-compact-slider [role="slider"] span.top-full,
+.kumo-compact-slider .group span.top-full {
+  display: none !important;
+}
+
+.transparent-checker {
+  background-color: #14171f;
+  background-image:
+    linear-gradient(45deg, #1f2430 25%, transparent 25%),
+    linear-gradient(-45deg, #1f2430 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1f2430 75%),
+    linear-gradient(-45deg, transparent 75%, #1f2430 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.kumo-scroller {
+  --scrollbar-thumb: color-mix(in oklch, var(--color-kumo-interact) 75%, transparent);
+  --scrollbar-track: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .kumo-scroller {
+    scrollbar-width: auto;
+  }
+  .kumo-scroller::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  .kumo-scroller::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+  .kumo-scroller::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
